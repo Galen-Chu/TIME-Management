@@ -8,7 +8,8 @@ TimeCare · 24 小時時間管理 App(Galen-Chu/TIME-Management)。**開發完�
 
 - **現況**:Phase 0–6+優化 Batch 1–5 全數驗收合併;介面 Uniconsign 化(2026-11-24,本期淺色、深色成對值已就位);**136 測試、E2E 36/36**;TestFlight 工程側完成
 - **常用指令**:`npm run lint` / `npm test` / `npx tsc --noEmit` / `npx expo start --web`;web 走查 `scripts/web-walkthrough.py`(以 PMS 專案 `.blackvenv` 的 selenium 執行,截圖 `.shots/` gitignored)
-- **剩餘待辦**(依優先序):① TestFlight 上架——**剩餘動作全在維護者**:Apple Developer Program+Expo 帳號→`eas init`→`eas build --profile production --platform ios`→`eas submit`→依 `docs/DEVCLIENT.md` 8 項真機驗收 ② 彈性作息區間顯示(Event schema+migration v4)③「刪除排程自動事件不再重生」產品決策 ④ web 資料持久化 ⑤ 深色模式
+- **進行中**:Phase 7 一生儀表板(FR-LIFE/DESIGN-ADDENDUM §D;分支 `feat/lifetime-dashboard`)——使用者拍板於首次 TestFlight 建置前完成、一次帶上
+- **剩餘待辦**(依優先序):① TestFlight 上架——**剩餘動作全在維護者**:Apple Developer Program+Expo 帳號→`eas init`→`eas build --profile production --platform ios`→`eas submit`→依 `docs/DEVCLIENT.md` 8 項真機驗收 ② 彈性作息區間顯示(Event schema+migration v5;v4 已由一生儀表板使用)③「刪除排程自動事件不再重生」產品決策 ④ web 資料持久化 ⑤ 深色模式
 - **不做(定案)**:Uniconsign 套件依賴化——維持 vendor 逐字同步(勿再提案;升級條件見 HISTORY 2026-11-25)
 - 已知 web 限制:資料層 web 走 InMemory(不持久化)、native 走 SQLite;提醒僅前景,背景定位/推播待真機驗證
 
