@@ -50,6 +50,29 @@ export const MIGRATIONS: readonly string[] = [
     reminderOn INTEGER NOT NULL DEFAULT 1
   );
   `,
+  // v4:一生儀表板(FR-LIFE;DESIGN-ADDENDUM §D)——專精項目+回推估算參數區段
+  `
+  CREATE TABLE IF NOT EXISTS pursuits (
+    id TEXT PRIMARY KEY NOT NULL,
+    name TEXT NOT NULL,
+    category TEXT NOT NULL,
+    keywords TEXT NOT NULL DEFAULT '',
+    startMonth TEXT NOT NULL,
+    targetHours REAL NOT NULL DEFAULT 10000,
+    createdAt INTEGER NOT NULL
+  );
+  CREATE TABLE IF NOT EXISTS baselines (
+    id TEXT PRIMARY KEY NOT NULL,
+    ownerKind TEXT NOT NULL,
+    ownerId TEXT NOT NULL,
+    fromMonth TEXT NOT NULL,
+    toMonth TEXT,
+    sessionsPerWeek REAL NOT NULL,
+    hoursPerSession REAL NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS idx_baselines_owner ON baselines(ownerKind, ownerId);
+  CREATE INDEX IF NOT EXISTS idx_events_category_date ON events(category, date);
+  `,
 ];
 
 /**

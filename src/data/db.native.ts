@@ -4,7 +4,11 @@
  */
 import * as SQLite from 'expo-sqlite';
 
+import type { CategoryKey } from '../domain/categories';
 import type { Event } from '../domain/events';
+import type { Baseline, DailyHours, Pursuit, RecordedSummary } from '../domain/lifetime';
+import type { LifetimeRepository } from './lifetime-repository';
+import { dailyMatchingSql, LOGGED_DATES_SQL, SUM_BY_CATEGORY_SQL } from './lifetime-sql';
 import type { EventRepository, RoutineRepository } from './repository';
 import type { Routine } from './routine-types';
 import type { ScheduleItem } from './schedule-types';
@@ -15,6 +19,7 @@ export interface Repositories {
   events: EventRepository;
   routines: RoutineRepository;
   schedules: ScheduleRepository;
+  lifetime: LifetimeRepository;
 }
 
 interface Row {
@@ -149,6 +154,62 @@ export class SqliteScheduleRepository implements ScheduleRepository {
   }
 }
 
+/** 一生儀表板(migration v4;聚合 SQL 見 lifetime-sql.ts) */
+export class SqliteLifetimeRepository implements LifetimeRepository {
+  constructor(private db: SQLite.SQLiteDatabase) {}
+
+  async listPursuits(): Promise<Pursuit[]> {
+    const rows = await this.db.getAllAsync<Pursuit>('SELECT * FROM pursuits ORDER BY createdAt');
+    return rows.map((r) => ({ ...r }));
+  }
+
+  async savePursuit(p: Pursuit): Promise<void> {
+    await this.db.runAsync(
+      'INSERT OR REPLACE INTO pursuits (id, name, category, keywords, startMonth, targetHours, createdAt) VALUES (?,?,?,?,?,?,?)',
+      [p.id, p.name, p.category, p.keywords, p.startMonth, p.targetHours, p.createdAt]
+    );
+  }
+
+  async removePursuit(id: string): Promise<void> {
+    await this.db.withTransactionAsync(async () => {
+      await this.db.runAsync("DELETE FROM baselines WHERE ownerKind='pursuit' AND ownerId=?", [id]);
+      await this.db.runAsync('DELETE FROM pursuits WHERE id=?', [id]);
+    });
+  }
+
+  async listBaselines(): Promise<Baseline[]> {
+    const rows = await this.db.getAllAsync<Baseline>('SELECT * FROM baselines ORDER BY fromMonth');
+    return rows.map((r) => ({ ...r }));
+  }
+
+  async saveBaseline(b: Baseline): Promise<void> {
+    await this.db.runAsync(
+      'INSERT OR REPLACE INTO baselines (id, ownerKind, ownerId, fromMonth, toMonth, sessionsPerWeek, hoursPerSession) VALUES (?,?,?,?,?,?,?)',
+      [b.id, b.ownerKind, b.ownerId, b.fromMonth, b.toMonth, b.sessionsPerWeek, b.hoursPerSession]
+    );
+  }
+
+  async removeBaseline(id: string): Promise<void> {
+    await this.db.runAsync('DELETE FROM baselines WHERE id=?', [id]);
+  }
+
+  async recordedSummary(until: string): Promise<RecordedSummary> {
+    const [dates, sums] = await Promise.all([
+      this.db.getAllAsync<{ date: string }>(LOGGED_DATES_SQL, [until]),
+      this.db.getAllAsync<{ category: CategoryKey; hours: number }>(SUM_BY_CATEGORY_SQL, [until]),
+    ]);
+    const byCategory: RecordedSummary['byCategory'] = {};
+    sums.forEach((r) => {
+      byCategory[r.category] = r.hours;
+    });
+    return { loggedDates: dates.map((r) => r.date), byCategory };
+  }
+
+  async dailyMatching(category: CategoryKey, keywords: string[], until: string): Promise<DailyHours[]> {
+    return this.db.getAllAsync<DailyHours>(dailyMatchingSql(keywords.length), [until, category, ...keywords]);
+  }
+}
+
 let cached: Repositories | null = null;
 
 /** Repository 工廠(native):expo-sqlite 開庫 + migration(冪等) */
@@ -161,6 +222,7 @@ export async function createRepositories(): Promise<Repositories> {
     events: new SqliteEventRepository(db),
     routines: new SqliteRoutineRepository(db),
     schedules: new SqliteScheduleRepository(db),
+    lifetime: new SqliteLifetimeRepository(db),
   };
   return cached;
 }

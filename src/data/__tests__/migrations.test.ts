@@ -36,14 +36,25 @@ describe('applyMigrations', () => {
     expect(db.executed.some((s) => s.includes('CREATE TABLE IF NOT EXISTS events'))).toBe(true);
     expect(db.executed.some((s) => s.includes('CREATE TABLE IF NOT EXISTS routines'))).toBe(true);
     expect(db.executed.some((s) => s.includes('CREATE TABLE IF NOT EXISTS schedules'))).toBe(true);
+    expect(db.executed.some((s) => s.includes('CREATE TABLE IF NOT EXISTS pursuits'))).toBe(true);
+    expect(db.executed.some((s) => s.includes('CREATE TABLE IF NOT EXISTS baselines'))).toBe(true);
   });
 
-  it('既有版本 2:僅套用第 3 版(冪等,不重跑舊版)', async () => {
+  it('既有版本 3(一生儀表板前):僅套用 v4,不重跑舊版', async () => {
+    const db = new FakeDb();
+    db.version = 3;
+    expect(await applyMigrations(db)).toBe(1);
+    expect(db.version).toBe(4);
+    expect(db.executed.some((s) => s.includes('CREATE TABLE IF NOT EXISTS schedules'))).toBe(false);
+    expect(db.executed.some((s) => s.includes('CREATE TABLE IF NOT EXISTS pursuits'))).toBe(true);
+  });
+
+  it('既有版本 2:套用 v3–v4(冪等,不重跑舊版)', async () => {
     const db = new FakeDb();
     db.version = 2;
     const applied = await applyMigrations(db);
-    expect(applied).toBe(1);
-    expect(db.version).toBe(3);
+    expect(applied).toBe(2);
+    expect(db.version).toBe(4);
     expect(db.executed.some((s) => s.includes('CREATE TABLE IF NOT EXISTS events'))).toBe(false);
     expect(db.executed.some((s) => s.includes('CREATE TABLE IF NOT EXISTS schedules'))).toBe(true);
   });
@@ -63,7 +74,7 @@ describe('applyMigrations', () => {
     expect(db.executed).toContain('ROLLBACK;');
     // 重試(故障排除後)從第 3 版繼續
     db.failOn = null;
-    expect(await applyMigrations(db)).toBe(1);
-    expect(db.version).toBe(3);
+    expect(await applyMigrations(db)).toBe(MIGRATIONS.length - 2);
+    expect(db.version).toBe(MIGRATIONS.length);
   });
 });
