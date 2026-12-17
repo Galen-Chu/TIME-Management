@@ -1,11 +1,13 @@
 /**
- * 統計分析分頁(FR-STA):本週/本月分段 + 四卡片——接 domain 真計算。
+ * 統計分析分頁(FR-STA):本週/本月/一生分段——本週/本月四卡片接 domain 真計算;
+ * 一生分段見 components/lifetime(FR-LIFE)。
  */
 import { useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
+import { LifetimeSection } from '../../components/lifetime/lifetime-section';
 import { Card } from '../../components/ui/card';
 import { Segmented } from '../../components/ui/segmented';
 import { categoryLabelKey, CATEGORY_KEYS } from '../../domain/categories';
@@ -16,7 +18,7 @@ import { currentLanguage, useSettings } from '../../state/settings';
 import { useTodayStore } from '../../state/todayStore';
 import { categoryColor, color, font } from '../../theme';
 
-type Range = 'week' | 'month';
+type Range = 'week' | 'month' | 'life';
 
 export default function StatsScreen() {
   const { t } = useTranslation();
@@ -64,94 +66,101 @@ export default function StatsScreen() {
             options={[
               { value: 'week', label: t('stats.week') },
               { value: 'month', label: t('stats.month') },
+              { value: 'life', label: t('stats.lifetime') },
             ]}
           />
         </View>
 
-        {/* 卡 1:已記錄天數 */}
-        <Card style={styles.card}>
-          <Text style={styles.cardTitle}>{t('stats.loggedDays')}</Text>
-          <View style={styles.daysRow}>
-            <Text style={styles.bigNumber}>{stats.loggedDays}</Text>
-            <Text style={styles.coverage}>
-              {t('stats.coverage', {
-                days: stats.totalDays,
-                p: String(Math.round(stats.coverage * 100)),
-              })}
-            </Text>
-          </View>
-          <View style={styles.progressTrack}>
-            <View
-              style={[styles.progressFill, { width: `${Math.round(stats.coverage * 100)}%` }]}
-            />
-          </View>
-        </Card>
+        {range === 'life' ? (
+          <LifetimeSection />
+        ) : (
+          <>
+          {/* 卡 1:已記錄天數 */}
+          <Card style={styles.card}>
+            <Text style={styles.cardTitle}>{t('stats.loggedDays')}</Text>
+            <View style={styles.daysRow}>
+              <Text style={styles.bigNumber}>{stats.loggedDays}</Text>
+              <Text style={styles.coverage}>
+                {t('stats.coverage', {
+                  days: stats.totalDays,
+                  p: String(Math.round(stats.coverage * 100)),
+                })}
+              </Text>
+            </View>
+            <View style={styles.progressTrack}>
+              <View
+                style={[styles.progressFill, { width: `${Math.round(stats.coverage * 100)}%` }]}
+              />
+            </View>
+          </Card>
 
-        {/* 卡 2:各類別時間分佈 */}
-        <Card style={styles.card}>
-          <Text style={styles.cardTitle}>{t('stats.breakdown')}</Text>
-          {stats.byCategory.length === 0 ? (
-            <Text style={styles.empty}>{t('empty.stats.body')}</Text>
-          ) : (
-            stats.byCategory.map((b) => (
-              <View key={b.key} style={styles.breakRow}>
-                <View style={[styles.dot, { backgroundColor: categoryColor(b.key) }]} />
-                <Text style={styles.breakLabel}>{t(categoryLabelKey(b.key))}</Text>
-                <View style={styles.barTrack}>
-                  <View
-                    style={[
-                      styles.barFill,
-                      {
-                        width: `${(b.avgPerDay / maxAvg) * 100}%`,
-                        backgroundColor: categoryColor(b.key),
-                      },
-                    ]}
-                  />
-                </View>
-                <Text style={styles.breakValue}>{formatHours(b.avgPerDay, lang)}</Text>
-              </View>
-            ))
-          )}
-        </Card>
-
-        {/* 卡 3:每日紀錄堆疊圖 */}
-        <Card style={styles.card}>
-          <Text style={styles.cardTitle}>{t('stats.stacked')}</Text>
-          <View style={styles.stackRow}>
-            {stackedDays.map((d) => {
-              const total = Object.values(d.hours).reduce((s, v) => s + (v ?? 0), 0);
-              const dowIdx = weekdayIndex(d.date);
-              return (
-                <View key={d.date} style={styles.stackCol}>
-                  <View style={styles.stackBar}>
-                    {CATEGORY_KEYS.map((k) => {
-                      const h = d.hours[k] ?? 0;
-                      if (h <= 0) return null;
-                      return (
-                        <View
-                          key={k}
-                          style={{ height: `${(h / total) * 100}%`, backgroundColor: categoryColor(k) }}
-                        />
-                      );
-                    })}
+          {/* 卡 2:各類別時間分佈 */}
+          <Card style={styles.card}>
+            <Text style={styles.cardTitle}>{t('stats.breakdown')}</Text>
+            {stats.byCategory.length === 0 ? (
+              <Text style={styles.empty}>{t('empty.stats.body')}</Text>
+            ) : (
+              stats.byCategory.map((b) => (
+                <View key={b.key} style={styles.breakRow}>
+                  <View style={[styles.dot, { backgroundColor: categoryColor(b.key) }]} />
+                  <Text style={styles.breakLabel}>{t(categoryLabelKey(b.key))}</Text>
+                  <View style={styles.barTrack}>
+                    <View
+                      style={[
+                        styles.barFill,
+                        {
+                          width: `${(b.avgPerDay / maxAvg) * 100}%`,
+                          backgroundColor: categoryColor(b.key),
+                        },
+                      ]}
+                    />
                   </View>
-                  <Text style={[styles.stackLabel, d.date === date && styles.stackLabelToday]}>
-                    {t(`schedule.weekday.${dowIdx}`)}
-                  </Text>
+                  <Text style={styles.breakValue}>{formatHours(b.avgPerDay, lang)}</Text>
                 </View>
-              );
-            })}
-          </View>
-        </Card>
+              ))
+            )}
+          </Card>
 
-        {/* 卡 4:洞察 */}
-        <Card style={styles.card}>
-          <Text style={styles.cardTitle}>{t('stats.insights')}</Text>
-          <View style={styles.insightRow}>
-            <View style={[styles.dot, { backgroundColor: categoryColor('work') }]} />
-            <Text style={styles.insightText}>{insight}</Text>
-          </View>
-        </Card>
+          {/* 卡 3:每日紀錄堆疊圖 */}
+          <Card style={styles.card}>
+            <Text style={styles.cardTitle}>{t('stats.stacked')}</Text>
+            <View style={styles.stackRow}>
+              {stackedDays.map((d) => {
+                const total = Object.values(d.hours).reduce((s, v) => s + (v ?? 0), 0);
+                const dowIdx = weekdayIndex(d.date);
+                return (
+                  <View key={d.date} style={styles.stackCol}>
+                    <View style={styles.stackBar}>
+                      {CATEGORY_KEYS.map((k) => {
+                        const h = d.hours[k] ?? 0;
+                        if (h <= 0) return null;
+                        return (
+                          <View
+                            key={k}
+                            style={{ height: `${(h / total) * 100}%`, backgroundColor: categoryColor(k) }}
+                          />
+                        );
+                      })}
+                    </View>
+                    <Text style={[styles.stackLabel, d.date === date && styles.stackLabelToday]}>
+                      {t(`schedule.weekday.${dowIdx}`)}
+                    </Text>
+                  </View>
+                );
+              })}
+            </View>
+          </Card>
+
+          {/* 卡 4:洞察 */}
+          <Card style={styles.card}>
+            <Text style={styles.cardTitle}>{t('stats.insights')}</Text>
+            <View style={styles.insightRow}>
+              <View style={[styles.dot, { backgroundColor: categoryColor('work') }]} />
+              <Text style={styles.insightText}>{insight}</Text>
+            </View>
+          </Card>
+          </>
+        )}
       </ScrollView>
     </SafeAreaView>
   );

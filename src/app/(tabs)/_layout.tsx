@@ -11,6 +11,7 @@ import { useTranslation } from 'react-i18next';
 
 import { ErrorBanner } from '../../components/error-banner';
 import { createRepositories } from '../../data/db';
+import { useLifetimeStore } from '../../state/lifetimeStore';
 import { useTodayStore } from '../../state/todayStore';
 import { color, font } from '../../theme';
 
@@ -31,6 +32,7 @@ export default function TabsLayout() {
       try {
         const repos = await createRepositories();
         useTodayStore.getState().attach(repos.events, repos.routines, repos.schedules);
+        useLifetimeStore.getState().attach(repos.lifetime);
         await useTodayStore.getState().ensureSeeded();
         await useTodayStore.getState().load();
       } catch (e) {

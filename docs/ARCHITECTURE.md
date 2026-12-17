@@ -99,8 +99,31 @@ interface Settings {
   notifyStyle: 'gentle' | 'push';
   quietHoursOn: boolean;         // 22:00–07:00
   onboardingDone: boolean;
+  birthMonth: string | null;     // 'YYYY-MM'，一生儀表板（FR-LIFE）；只存年月
+  lifeHorizon: number;           // 人生週格列數 60–110，預設 90
+}
+
+// 一生儀表板（FR-LIFE，SQLite migration v4）
+interface Pursuit {               // 專精項目
+  id: string; name: string;
+  category: CategoryKey;
+  keywords: string;               // 逗號分隔；任一命中 label 即算（不分大小寫）；空字串＝整個類別
+  startMonth: string;             // 'YYYY-MM'
+  targetHours: number;            // 預設 10000
+}
+
+interface Baseline {              // 回推估算參數區段（使用者填寫／採用）
+  id: string;
+  ownerKind: 'category' | 'pursuit';
+  ownerId: string;                // CategoryKey 或 Pursuit.id
+  fromMonth: string;              // 'YYYY-MM'（含）
+  toMonth: string | null;         // 'YYYY-MM'（含）；null＝至今
+  sessionsPerWeek: number;        // 類別區段固定 7（＝每日）
+  hoursPerSession: number;        // hoursPerWeek = sessionsPerWeek × hoursPerSession
 }
 ```
+
+一生彙總走 Repository 的 SQL 聚合（已記錄日清單、各類別累積時數、專精命中逐日時數），不把全部事件載入記憶體；合併與估算是領域層純函式（`domain/lifetime.ts`），口徑見 DESIGN-ADDENDUM §D3／§D6。
 
 不變量（invariants，寫成領域層純函式並測試）：
 

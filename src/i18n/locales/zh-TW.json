@@ -98,6 +98,7 @@
     "title": "統計分析",
     "week": "本週",
     "month": "本月",
+    "lifetime": "一生",
     "loggedDays": "已記錄天數",
     "coverage": "/ {{days}} 天 · 涵蓋率 {{p}}%",
     "breakdown": "各類別時間分佈",
@@ -202,5 +203,88 @@
     "trendUp": "增加 {{diff}} 小時",
     "trendDown": "減少 {{diff}} 小時",
     "weekendSleep": "週末睡眠時間比平日晚了約 {{diff}} 小時，作息落差主要出現在週五、六。"
+  },
+  "lifetime": {
+    "empty": {
+      "title": "設定出生年月，看見你一生的時間",
+      "body": "只存年月，資料只留在這支手機",
+      "cta": "開始設定"
+    },
+    "grid": {
+      "title": "人生週格",
+      "sub": "已走過 {{weeks}} 週 · {{age}} 歲",
+      "a11y": "人生週格：{{rows}} 年，每格一週，已走過 {{weeks}} 週"
+    },
+    "legend": {
+      "recorded": "已記錄",
+      "estimated": "估算",
+      "future": "未來",
+      "current": "本週",
+      "note": "實心＝已記錄 · 淡色＝依你的參數估算"
+    },
+    "ledger": {
+      "title": "一生時間帳",
+      "sub": "依出生年月與你填的參數",
+      "years": "≈ {{years}} 年",
+      "share": "占人生 {{p}}",
+      "estimatedShare": "其中 {{p}} 為估算",
+      "empty": "還沒有紀錄或參數，先到「調整參數」填寫"
+    },
+    "pursuit": {
+      "title": "專精項目",
+      "add": "新增專精項目",
+      "edit": "編輯專精項目",
+      "empty": "把長期投入的事加進來，例如重訓、鋼琴",
+      "hours": "{{hours}} 小時",
+      "ofTarget": "/ {{target}}",
+      "tenure": "年資",
+      "tenureValue": "{{years}} 年",
+      "consistency": "持續度",
+      "eta": "預估達標",
+      "etaValue": "{{year}} 年",
+      "reached": "已達標",
+      "noEta": "目前步調無法推估",
+      "disclaimer": "時數是投入，不是認證——年資與持續度同樣重要",
+      "name": "名稱",
+      "category": "類別",
+      "keywords": "標籤關鍵字",
+      "keywordsHint": "以逗號分隔，任一命中即算；留空＝整個類別",
+      "matchPreview": "目前符合 {{n}} 天的紀錄",
+      "startMonth": "開始年月",
+      "target": "目標時數",
+      "periods": "歷史區段",
+      "sessionsPerWeek": "每週次數",
+      "hoursPerSession": "每次時數",
+      "nameRequired": "請輸入名稱"
+    },
+    "setup": {
+      "title": "一生參數",
+      "birth": "出生年月",
+      "birthDesc": "只存年月，不存日",
+      "year": "年",
+      "month": "月",
+      "yearInvalid": "請輸入有效年月（不在未來、120 年內）",
+      "horizon": "人生長度",
+      "horizonDesc": "決定人生週格的列數",
+      "horizonValue": "{{n}} 年",
+      "categories": "類別基礎參數",
+      "categoriesDesc": "用來回推沒有紀錄的日子；不填就不估算",
+      "periodCount": "{{n}} 段",
+      "noPeriods": "未設定",
+      "perDay": "每日時數",
+      "from": "起",
+      "to": "迄",
+      "untilNow": "至今",
+      "addPeriod": "新增區段",
+      "removePeriod": "刪除區段",
+      "suggested": "建議值",
+      "suggestedDesc": "依年齡建議的睡眠時數，採用後才計入",
+      "adopt": "採用",
+      "overlap": "區段不可重疊",
+      "invalidRange": "迄不可早於起",
+      "over24": "部分時期各類別每日合計超過 24 小時",
+      "needBirth": "請先設定出生年月"
+    },
+    "adjustParams": "調整參數"
   }
 }

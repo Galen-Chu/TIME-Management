@@ -98,6 +98,7 @@
     "title": "Analytics",
     "week": "This Week",
     "month": "This Month",
+    "lifetime": "Lifetime",
     "loggedDays": "Days logged",
     "coverage": "/ {{days}} days · {{p}}% coverage",
     "breakdown": "Time by category",
@@ -202,5 +203,88 @@
     "trendUp": "up {{diff}} h",
     "trendDown": "down {{diff}} h",
     "weekendSleep": "Weekend sleep runs about {{diff}} h later than weekdays — the gap comes mostly from Fri & Sat."
+  },
+  "lifetime": {
+    "empty": {
+      "title": "Add your birth month to see your lifetime",
+      "body": "Month and year only — it stays on this phone",
+      "cta": "Get started"
+    },
+    "grid": {
+      "title": "Life in weeks",
+      "sub": "{{weeks}} weeks lived · age {{age}}",
+      "a11y": "Life in weeks: {{rows}} years, one cell per week, {{weeks}} weeks lived"
+    },
+    "legend": {
+      "recorded": "Recorded",
+      "estimated": "Estimated",
+      "future": "Ahead",
+      "current": "This week",
+      "note": "Solid = recorded · Light = estimated from your parameters"
+    },
+    "ledger": {
+      "title": "Lifetime ledger",
+      "sub": "From your birth month and your parameters",
+      "years": "≈ {{years}} yrs",
+      "share": "{{p}} of life",
+      "estimatedShare": "{{p}} of this is estimated",
+      "empty": "No records or parameters yet — start in Adjust parameters"
+    },
+    "pursuit": {
+      "title": "Pursuits",
+      "add": "Add a pursuit",
+      "edit": "Edit pursuit",
+      "empty": "Add something you've stuck with for years — lifting, piano…",
+      "hours": "{{hours}} h",
+      "ofTarget": "/ {{target}}",
+      "tenure": "Tenure",
+      "tenureValue": "{{years}} yrs",
+      "consistency": "Consistency",
+      "eta": "Projected",
+      "etaValue": "{{year}}",
+      "reached": "Reached",
+      "noEta": "Can't project at the current pace",
+      "disclaimer": "Hours measure effort, not mastery — tenure and consistency count too",
+      "name": "Name",
+      "category": "Category",
+      "keywords": "Label keywords",
+      "keywordsHint": "Comma-separated, any match counts; leave blank for the whole category",
+      "matchPreview": "Matches {{n}} logged days so far",
+      "startMonth": "Started",
+      "target": "Target hours",
+      "periods": "History",
+      "sessionsPerWeek": "Sessions / week",
+      "hoursPerSession": "Hours / session",
+      "nameRequired": "Enter a name"
+    },
+    "setup": {
+      "title": "Lifetime parameters",
+      "birth": "Birth month",
+      "birthDesc": "Month and year only — no exact date",
+      "year": "Year",
+      "month": "Month",
+      "yearInvalid": "Enter a valid month (not in the future, within 120 years)",
+      "horizon": "Life span",
+      "horizonDesc": "Sets how many rows the grid has",
+      "horizonValue": "{{n}} yrs",
+      "categories": "Category baselines",
+      "categoriesDesc": "Used to estimate days you didn't log; leave blank to skip",
+      "periodCount": "{{n}} periods",
+      "noPeriods": "Not set",
+      "perDay": "Hours / day",
+      "from": "From",
+      "to": "To",
+      "untilNow": "Present",
+      "addPeriod": "Add period",
+      "removePeriod": "Remove period",
+      "suggested": "Suggested",
+      "suggestedDesc": "Age-based sleep hours — counted only after you use them",
+      "adopt": "Use these",
+      "overlap": "Periods can't overlap",
+      "invalidRange": "End can't be before start",
+      "over24": "In some periods, daily totals across categories exceed 24 hours",
+      "needBirth": "Set your birth month first"
+    },
+    "adjustParams": "Adjust parameters"
   }
 }

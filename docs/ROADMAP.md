@@ -15,6 +15,7 @@
 | Phase 4 | 智慧功能 | AI 預測可確認 | 偵測 Toast、規則式預測、提醒與免打擾行為符合 FR-DTC/FR-SET |
 | Phase 5 | 雙語全量與打磨 | 雙語完整版 | en-US 全量翻譯＋語言切換＋無障礙＋雙語擷圖比對通過 |
 | Phase 6 | 完整驗收 | 整合性驗收通過 | 5 情境＋86 回歸＋雙語 E2E：**132/132 全綠** ✅（2026-08，merge 5384cb0） |
+| Phase 7 | 一生儀表板 | 時間在哪、成就在哪 | FR-LIFE／DESIGN-ADDENDUM §D8 驗收清單全數通過；於首次 TestFlight 建置前完成 |
 
 ---
 
@@ -86,6 +87,18 @@
 - 86 項 Jest 回歸測試全綠
 - 雙語 headless E2E 走查(zh/en 各一輪)
 - 通過標準與已知豁免見 ACCEPTANCE.md §4–5
+
+---
+
+## 🚧 Phase 7 · 一生儀表板（2026-12 開發完成，待驗收合併）
+
+使用者 2026-12-17 拍板：回推估算（參數由使用者填寫、建議值須採用）、專精項目綁「類別＋標籤關鍵字」、統計分頁三段「本週／本月／一生」、**首次 TestFlight 建置前完成並一次帶上**。
+
+| 批次 | 內容 | 驗收 |
+|---|---|---|
+| Batch 1 ✅ | 規格：FR-LIFE、DESIGN-ADDENDUM §D、資料模型 | 使用者核准規格（`f471d4a`） |
+| Batch 2 ✅ | `domain/lifetime.ts` 純函式、migration v4、Repository 聚合（SQLite／InMemory）、單元測試 | Jest 176 全綠；10 年資料 SQL 28.9ms＋領域 30ms（`8eb2c38`） |
+| Batch 3 ✅ | 一生分段四卡、參數設定畫面、專精表單、雙語 | Jest 180；一生走查 9/9 零 SEVERE；E2E 36/36 不回歸 |
 
 ---
 

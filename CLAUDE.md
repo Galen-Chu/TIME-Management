@@ -6,9 +6,10 @@ TimeCare · 24 小時時間管理 App(Galen-Chu/TIME-Management)。**開發完�
 
 > 📎 完整時間軸(Phase 0–6、優化 Batch 1–5、2026-10-07 與 11-24/25 各批)在 `docs/HISTORY.md`;**新條目 append 到該檔,本節只留現況**。
 
-- **現況**:Phase 0–6+優化 Batch 1–5 全數驗收合併;介面 Uniconsign 化(2026-11-24,本期淺色、深色成對值已就位);**136 測試、E2E 36/36**;TestFlight 工程側完成
+- **現況**:Phase 0–6+優化 Batch 1–5 全數驗收合併;介面 Uniconsign 化(2026-11-24,本期淺色、深色成對值已就位);**180 測試、E2E 36/36**;TestFlight 工程側完成
 - **常用指令**:`npm run lint` / `npm test` / `npx tsc --noEmit` / `npx expo start --web`;web 走查 `scripts/web-walkthrough.py`(以 PMS 專案 `.blackvenv` 的 selenium 執行,截圖 `.shots/` gitignored)
-- **剩餘待辦**(依優先序):① TestFlight 上架——**剩餘動作全在維護者**:Apple Developer Program+Expo 帳號→`eas init`→`eas build --profile production --platform ios`→`eas submit`→依 `docs/DEVCLIENT.md` 8 項真機驗收 ② 彈性作息區間顯示(Event schema+migration v4)③「刪除排程自動事件不再重生」產品決策 ④ web 資料持久化 ⑤ 深色模式
+- **Phase 7 一生儀表板**(FR-LIFE/DESIGN-ADDENDUM §D;分支 `feat/lifetime-dashboard`)三批開發完成、待使用者驗收合併——須於首次 TestFlight 建置前合併;走查 `scripts/lifetime-walkthrough.py`
+- **剩餘待辦**(依優先序):① TestFlight 上架——**剩餘動作全在維護者**:Apple Developer Program+Expo 帳號→`eas init`→`eas build --profile production --platform ios`→`eas submit`→依 `docs/DEVCLIENT.md` 8 項真機驗收 ② 彈性作息區間顯示(Event schema+migration v5;v4 已由一生儀表板使用)③「刪除排程自動事件不再重生」產品決策 ④ web 資料持久化 ⑤ 深色模式
 - **不做(定案)**:Uniconsign 套件依賴化——維持 vendor 逐字同步(勿再提案;升級條件見 HISTORY 2026-11-25)
 - 已知 web 限制:資料層 web 走 InMemory(不持久化)、native 走 SQLite;提醒僅前景,背景定位/推播待真機驗證
 
@@ -19,6 +20,9 @@ TimeCare · 24 小時時間管理 App(Galen-Chu/TIME-Management)。**開發完�
 - web 一次性播種旗標(localStorage)× InMemory repo 會讓例行工事重載後消失——`ensureSeeded` 在 web 空 repo 時視同新安裝
 - 走查腳本存截圖前先 `os.makedirs`(目錄不存在時 chromedriver 靜默丟圖)
 - `scripts/make-brand-icons.ps1` 限 pwsh 7 執行
+- 走查用 Chrome `--user-data-dir` 放專案外(放 `.shots/` 會被 Metro 監看觸發整包重建、selenium 120s 逾時)
+- JSX「＋ {t(...)}」會拆成多個文字節點——E2E 以 XPath `text()` 找不到,改用 JS `textContent` 比對
+- Uniconsign `accent` 與 `success` 同為品牌綠——需區分兩種狀態時改用 `ink`
 
 ## 文件地圖
 
