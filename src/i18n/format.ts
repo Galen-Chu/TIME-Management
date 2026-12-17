@@ -41,6 +41,20 @@ export function formatRange(start: number, end: number): string {
   return `${formatClock(start)} – ${formatClock(end)}`;
 }
 
+/** 年月:zh「2016年12月」/ en「Dec 2016」;m 為 'YYYY-MM' */
+export function formatMonth(m: string, lang: Language): string {
+  const [y, mo] = m.split('-').map(Number);
+  if (lang === 'zh-TW') return `${y}年${mo}月`;
+  return new Intl.DateTimeFormat(INTL_LOCALE[lang], { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(
+    new Date(Date.UTC(y, mo - 1, 1))
+  );
+}
+
+/** 數字(千分位;預設整數):3,120 */
+export function formatNumber(n: number, lang: Language, maxFraction = 0): string {
+  return new Intl.NumberFormat(INTL_LOCALE[lang], { maximumFractionDigits: maxFraction }).format(n);
+}
+
 /** 百分比:86% */
 export function formatPercent(ratio: number): string {
   return `${Math.round(ratio * 100)}%`;
